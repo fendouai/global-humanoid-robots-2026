@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taiguobao 로봇도감 — 글로벌 휴머노이드 로봇 디렉토리 2026</title>
+<style>
+:root {
+  --blue-900: #0f2f7f;
+  --blue-800: #1442a8;
+  --blue-700: #1d4ed8;
+  --blue-100: #e8f0fe;
+  --blue-50: #f4f7fd;
+  --slate-900: #0f172a;
+  --slate-700: #334155;
+  --slate-500: #64748b;
+  --border: #e2e8f0;
+  --bg: #f6f8fc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", sans-serif;
+  background: var(--bg);
+  color: var(--slate-900);
+  line-height: 1.5;
+}
+a { color: inherit; text-decoration: none; }
+.topbar {
+  background: linear-gradient(90deg, var(--blue-900), var(--blue-800));
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 2px 10px rgba(15,47,127,.18);
+}
+.topbar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .2px;
+}
+.brand-badge {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(255,255,255,.16);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+}
+.brand small {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  opacity: .78;
+}
+.nav-tabs {
+  display: flex;
+  gap: 6px;
+  margin-left: 12px;
+  flex-wrap: wrap;
+}
+.nav-tab {
+  background: transparent;
+  border: 0;
+  color: rgba(255,255,255,.86);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nav-tab:hover { background: rgba(255,255,255,.12); color: #fff; }
+.nav-tab.active { background: #fff; color: var(--blue-800); }
+.cta-site {
+  margin-left: auto;
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.32);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.cta-site:hover { background: #fff; color: var(--blue-800); }
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.hero {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  align-items: center;
+  margin-bottom: 16px;
+}
+@media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+.hero-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--blue-700);
+  text-transform: uppercase;
+}
+.hero h1 {
+  margin: 4px 0 6px;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.hero p {
+  margin: 0;
+  color: var(--slate-500);
+  font-size: 13.5px;
+}
+.hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.search-box {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  background: var(--blue-50);
+}
+.search-box:focus { border-color: var(--blue-700); background: #fff; }
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.kpi {
+  background: var(--blue-50);
+  border: 1px solid #dbe6fb;
+  border-radius: 10px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+.kpi:hover { border-color: var(--blue-700); }
+.kpi strong { display: block; font-size: 17px; color: var(--blue-800); }
+.kpi span { font-size: 11.5px; color: var(--slate-500); }
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.pill {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--slate-700);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pill.active {
+  background: var(--blue-800);
+  color: #fff;
+  border-color: var(--blue-800);
+}
+.count-note { font-size: 12.5px; color: var(--slate-500); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15,47,127,.08);
+  border-color: #bfdbfe;
+}
+.thumb-wrap {
+  background: #fff;
+  aspect-ratio: 4 / 3;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #f1f5f9;
+  cursor: pointer;
+}
+.thumb-wrap img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.no-img {
+  font-size: 12px;
+  color: #94a3b8;
+  text-align: center;
+}
+.card-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.card-maker {
+  font-size: 11.5px;
+  color: var(--slate-500);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--slate-900);
+  cursor: pointer;
+}
+.card-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.tag {
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--blue-50);
+  color: var(--blue-800);
+  font-weight: 600;
+}
+.card-actions {
+  display: flex;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+.btn-sm {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--slate-700);
+  cursor: pointer;
+  text-align: center;
+}
+.btn-sm:hover { border-color: var(--blue-700); color: var(--blue-700); }
+.btn-sm.selected { background: var(--blue-800); color: #fff; border-color: var(--blue-800); }
+.load-more-wrap { text-align: center; margin: 20px 0; }
+.btn-primary {
+  background: var(--blue-800);
+  color: #fff;
+  border: 0;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary:hover { background: var(--blue-900); }
+.panel { display: none; }
+.panel.active { display: block; }
+.compare-presets {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+.cmp-table-wrap {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+table.cmp {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+table.cmp th, table.cmp td {
+  border-bottom: 1px solid var(--border);
+  padding: 12px 14px;
+  text-align: left;
+  vertical-align: top;
+}
+table.cmp th {
+  width: 170px;
+  background: var(--blue-50);
+  color: var(--slate-700);
+  font-weight: 700;
+}
+.cmp-img {
+  height: 120px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 6px;
+}
+.country-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+.country-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.country-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #f1f5f9;
+}
+.country-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.comp-chip {
+  font-size: 12px;
+  padding: 3px 8px;
+  background: var(--blue-50);
+  border-radius: 6px;
+  color: var(--blue-800);
+}
+.comp-chip:hover { background: var(--blue-800); color: #fff; }
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.guide-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: block;
+}
+.guide-card:hover { border-color: var(--blue-700); box-shadow: 0 6px 16px rgba(15,47,127,.07); }
+.guide-card h3 { margin: 0 0 6px; font-size: 16px; color: var(--blue-800); display: flex; justify-content: space-between; }
+.guide-card p { margin: 0; font-size: 13px; color: var(--slate-500); }
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: rgba(15,23,42,.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 16px;
+}
+.modal-bg.open { display: flex; }
+.modal {
+  background: #fff;
+  border-radius: 14px;
+  max-width: 720px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 20px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  border: 0;
+  background: #f1f5f9;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+.modal-hero {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 640px) { .modal-hero { grid-template-columns: 1fr; } }
+.modal-img {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  aspect-ratio: 4/3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+.modal-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin: 12px 0;
+}
+.spec-item {
+  background: var(--blue-50);
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+.spec-item span { display: block; font-size: 11px; color: var(--slate-500); }
+.spec-item strong { font-size: 13px; color: var(--slate-900); }
+.dock {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: var(--blue-900);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(15,47,127,.3);
+  display: none;
+  align-items: center;
+  gap: 10px;
+  z-index: 50;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.dock.show { display: flex; }
+footer {
+  margin-top: 28px;
+  padding: 18px 16px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+  font-size: 12.5px;
+  color: var(--slate-500);
+}
+.footer-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.lang-links a { color: var(--blue-800); font-weight: 600; }
+.lang-links a.active { text-decoration: underline; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="https://taiguobao.com/" target="_blank" rel="noopener">
+      <span class="brand-badge">🤖</span>
+      <span>Taiguobao 로봇도감<small>taiguobao.com</small></span>
+    </a>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" data-tab="robots">휴머노이드 로봇</button>
+      <button class="nav-tab" data-tab="compare">1:1 스펙 비교 <span id="cmp-badge"></span></button>
+      <button class="nav-tab" data-tab="companies">글로벌 기업 (254)</button>
+      <button class="nav-tab" data-tab="guides">가격 및 가이드</button>
+    </nav>
+    <a class="cta-site" href="https://taiguobao.com/" target="_blank" rel="noopener">Taiguobao 전체 사이트 ↗</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <div class="hero-kicker">HUMANOID ROBOT SELECTION DIRECTORY</div>
+      <h1>글로벌 휴머노이드 로봇 디렉토리 2026</h1>
+      <p>전 세계 614종 휴머노이드 로봇과 254개 기업: 스튜디오 화보, 핵심 스펙 검색, 1:1 비교 및 가격대 정리.</p>
+    </div>
+    <div class="hero-right">
+      <input id="search" class="search-box" type="search" placeholder="모델명, 제조사 또는 국가 검색 (예: Unitree G1, Optimus, Rainbow)...">
+      <div class="kpi-row">
+        <div class="kpi" onclick="switchTab('robots')"><strong>628</strong><span>수록 모델</span></div>
+        <div class="kpi" onclick="switchTab('companies')"><strong>250</strong><span>글로벌 기업</span></div>
+        <div class="kpi" onclick="switchTab('companies')"><strong>26</strong><span>국가/지역</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 1: ROBOTS -->
+  <section id="panel-robots" class="panel active">
+    <div class="toolbar">
+      <div class="pills" id="region-pills">
+        <button class="pill active" data-region="all">전체</button>
+        <button class="pill" data-region="china">중국</button>
+        <button class="pill" data-region="usa">미국</button>
+        <button class="pill" data-region="europe">유럽</button>
+        <button class="pill" data-region="japan">일본</button>
+        <button class="pill" data-region="other">기타</button>
+      </div>
+      <div class="count-note" id="count-note"></div>
+    </div>
+    <div class="grid" id="robot-grid"></div>
+    <div class="load-more-wrap" id="load-more-wrap">
+      <button class="btn-primary" id="load-more-btn">모델 더 보기</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: COMPARE -->
+  <section id="panel-compare" class="panel">
+    <div class="compare-presets">
+      <strong>인기 비교 조합:</strong>
+      <button class="pill" onclick="applyPreset(['unitree-g1','booster-robotics-booster-t1','unitree-h1'])">Unitree G1 vs Booster T1 vs H1</button>
+      <button class="pill" onclick="applyPreset(['tesla-optimus-gen2','figure-02','boston-dynamics-atlas-electric'])">Optimus Gen 2 vs Figure 02 vs Atlas</button>
+      <button class="pill" onclick="applyPreset(['agibot-a2','ubtech-robotics-walker-s2','xpeng-iron'])">AgiBot A2 vs Walker S2 vs IRON</button>
+      <button class="pill" onclick="clearCompare()" style="margin-left:auto">초기화</button>
+    </div>
+    <div id="compare-container"></div>
+  </section>
+
+  <!-- TAB 3: COMPANIES -->
+  <section id="panel-companies" class="panel">
+    <div class="toolbar">
+      <h2 style="margin:0;font-size:18px">전 세계 254개 휴머노이드 기업 분포</h2>
+      <a class="btn-primary" style="padding:7px 14px;font-size:13px" href="https://taiguobao.com/company-map/" target="_blank" rel="noopener">인터랙티브 글로벌 기업 맵 열기 ↗</a>
+    </div>
+    <div class="country-grid" id="company-grid"></div>
+  </section>
+
+  <!-- TAB 4: GUIDES -->
+  <section id="panel-guides" class="panel">
+    <div class="guides-grid">
+      <a class="guide-card" href="https://taiguobao.com/prices/" target="_blank" rel="noopener">
+          <h3>2026 휴머노이드 가격 비교표 <span>↗</span></h3>
+          <p>예산별 보급형·연구용·산업용 모델 한눈에 보기.</p>
+        </a>
+<a class="guide-card" href="https://taiguobao.com/company-map/" target="_blank" rel="noopener">
+          <h3>글로벌 254개 기업 지도 <span>↗</span></h3>
+          <p>한국·미국·중국·유럽 제조사 위치 및 현황.</p>
+        </a>
+<a class="guide-card" href="https://taiguobao.com/report-2026/" target="_blank" rel="noopener">
+          <h3>2026 산업 리포트 <span>↗</span></h3>
+          <p>614종 스펙 분포 및 피지컬 AI 트렌드 분석.</p>
+        </a>
+<a class="guide-card" href="https://taiguobao.com/guides/research-humanoid-robots/" target="_blank" rel="noopener">
+          <h3>연구·개발용(ROS 2) 선정 가이드 <span>↗</span></h3>
+          <p>대학 연구실 및 Sim2Real 검증 추천 기체.</p>
+        </a>
+<a class="guide-card" href="https://taiguobao.com/guides/wheeled-vs-bipedal-humanoids/" target="_blank" rel="noopener">
+          <h3>휠형 vs 이족보행 비교 <span>↗</span></h3>
+          <p>공장·물류 현장 도입을 위한 폼팩터 선택.</p>
+        </a>
+<a class="guide-card" href="https://taiguobao.com/guides/budget-humanoid-robots/" target="_blank" rel="noopener">
+          <h3>가성비 입문용 모델 모음 <span>↗</span></h3>
+          <p>합리적 예산으로 도입 가능한 개발 플랫폼.</p>
+        </a>
+    </div>
+  </section>
+</main>
+
+<div class="dock" id="cmp-dock" onclick="switchTab('compare')">
+  <span id="dock-text"></span>
+</div>
+
+<div class="modal-bg" id="modal-bg" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner" style="flex-direction:column;gap:8px">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div class="lang-links">다른 언어: <a href="../zh/">中文</a> · <a href="../fr/">Français</a> · <a href="../es/">Español</a> · <a href="../it/">Italiano</a> · <a href="../ko/" class="active">한국어</a> · <a href="../ja/">日本語</a></div>
+      <div>
+        <a href="https://huggingface.co/datasets/fendouai/global-humanoid-robots-2026" target="_blank" rel="noopener" style="color:var(--blue-800);font-weight:600">HF Dataset</a> ·
+        <a href="https://github.com/fendouai/global-humanoid-robots-2026" target="_blank" rel="noopener" style="color:var(--blue-800);font-weight:600">GitHub</a> ·
+        <a href="https://fendouai.github.io/global-humanoid-robots-2026/ko/" target="_blank" rel="noopener" style="color:var(--blue-800);font-weight:600">GitHub Pages</a>
+      </div>
+    </div>
+    <div class="lang-links" style="padding-top:6px;border-top:1px solid #f1f5f9">
+      Official Sites: <a href="https://embodiedcn.com/" target="_blank" rel="noopener">embodiedcn.com (中文)</a> · <a href="https://entropyrobot.com/" target="_blank" rel="noopener">entropyrobot.com (Français)</a> · <a href="https://lookforbot.com/" target="_blank" rel="noopener">lookforbot.com (Español)</a> · <a href="https://arduino100.com/" target="_blank" rel="noopener">arduino100.com (Italiano)</a> · <a href="https://taiguobao.com/" target="_blank" rel="noopener">taiguobao.com (한국어)</a> · <a href="https://shenjida.com/" target="_blank" rel="noopener">shenjida.com (日本語)</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const UI = {"domain": "taiguobao.com", "btn_compare": "+ 비교 담기", "btn_compared": "✓ 비교 선택됨", "btn_detail": "Taiguobao에서 전체 스펙·영상 보기 ↗", "btn_load_more": "모델 더 보기", "lbl_price": "참고 가격", "lbl_height": "신장 / 크기", "lbl_weight": "중량", "lbl_dof": "자유도 (DoF)", "lbl_payload": "가반 하중", "lbl_country": "국가 / 지역", "lbl_app": "활용 분야", "lbl_configs": "수록 구성", "cmp_empty": "로봇 목록에서 2~3개 모델의 '+ 비교 담기' 버튼을 누르면 나란히 스펙을 비교할 수 있습니다.", "showing": "표시 중:", "models_unit": "개 모델"};
+let DATA = null;
+let FILTER_REGION = 'all';
+let SEARCH_Q = '';
+let VISIBLE = 36;
+let COMPARE = ['unitree-g1', 'tesla-optimus-gen2', 'figure-02'];
+
+function imgUrl(im) {
+  if (!im) return '';
+  if (im.startsWith('http')) return im;
+  return 'https://' + UI.domain + '/' + im.replace(/^\/+/, '');
+}
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + tab));
+  if (tab === 'compare') renderCompare();
+  if (tab === 'companies') renderCompanies();
+}
+document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+function getFiltered() {
+  if (!DATA) return [];
+  const q = SEARCH_Q.trim().toLowerCase();
+  return DATA.robots.filter(r => {
+    if (FILTER_REGION !== 'all') {
+      const rf = (r.f || 'other').toLowerCase();
+      if (FILTER_REGION === 'other') {
+        if (['china','usa','europe','japan'].includes(rf)) return false;
+      } else if (rf !== FILTER_REGION) return false;
+    }
+    if (!q) return true;
+    return (r.t + ' ' + r.b + ' ' + r.c + ' ' + r.q + ' ' + r.s).toLowerCase().includes(q);
+  });
+}
+
+function renderRobots() {
+  const list = getFiltered();
+  const slice = list.slice(0, VISIBLE);
+  document.getElementById('count-note').textContent = `${UI.showing} ${slice.length} / ${list.length} ${UI.models_unit}`;
+  const grid = document.getElementById('robot-grid');
+  grid.innerHTML = slice.map(r => {
+    const selected = COMPARE.includes(r.s);
+    const src = imgUrl(r.im);
+    return `<article class="card">
+      <div class="thumb-wrap" onclick="openModal('${r.s}')">
+        ${src ? `<img src="${src}" alt="${esc(r.b + ' ' + r.t)}" loading="lazy">` : `<div class="no-img">${esc(r.b)}<br>${esc(r.t)}</div>`}
+      </div>
+      <div class="card-body">
+        <div class="card-maker">${esc(r.b)}${r.c ? ' · ' + esc(r.c) : ''}</div>
+        <div class="card-title" onclick="openModal('${r.s}')">${esc(r.t)}</div>
+        <div class="card-meta">
+          ${r.h ? `<span class="tag">${esc(r.h)}</span>` : ''}
+          ${r.d ? `<span class="tag">${esc(r.d)} DoF</span>` : ''}
+        </div>
+        <div class="card-actions">
+          <button class="btn-sm ${selected ? 'selected' : ''}" onclick="toggleCompare('${r.s}')">${selected ? UI.btn_compared : UI.btn_compare}</button>
+          <a class="btn-sm" href="https://${UI.domain}/robots/${r.s}/" target="_blank" rel="noopener">↗</a>
+        </div>
+      </div>
+    </article>`;
+  }).join('');
+  document.getElementById('load-more-wrap').style.display = slice.length < list.length ? 'block' : 'none';
+  updateCompareBadge();
+}
+
+function toggleCompare(slug) {
+  const i = COMPARE.indexOf(slug);
+  if (i >= 0) COMPARE.splice(i, 1);
+  else {
+    if (COMPARE.length >= 3) COMPARE.shift();
+    COMPARE.push(slug);
+  }
+  renderRobots();
+  if (document.getElementById('panel-compare').classList.contains('active')) renderCompare();
+}
+
+function applyPreset(slugs) {
+  COMPARE = slugs.filter(s => DATA.robots.some(r => r.s === s));
+  renderCompare();
+  renderRobots();
+}
+function clearCompare() { COMPARE = []; renderCompare(); renderRobots(); }
+
+function updateCompareBadge() {
+  document.getElementById('cmp-badge').textContent = COMPARE.length ? `(${COMPARE.length})` : '';
+  const dock = document.getElementById('cmp-dock');
+  if (COMPARE.length > 0 && !document.getElementById('panel-compare').classList.contains('active')) {
+    dock.classList.add('show');
+    document.getElementById('dock-text').textContent = `${UI.btn_compared}: ${COMPARE.length} / 3 →`;
+  } else {
+    dock.classList.remove('show');
+  }
+}
+
+function renderCompare() {
+  const box = document.getElementById('compare-container');
+  const items = COMPARE.map(s => DATA.robots.find(r => r.s === s)).filter(Boolean);
+  if (!items.length) {
+    box.innerHTML = `<div class="country-card" style="text-align:center;padding:32px;color:var(--slate-500)">${esc(UI.cmp_empty)}</div>`;
+    return;
+  }
+  const rows = [
+    ['', r => `${r.im ? `<img class="cmp-img" src="${imgUrl(r.im)}" alt="${esc(r.t)}">` : ''}<strong>${esc(r.b)} ${esc(r.t)}</strong><div style="margin-top:6px"><a class="comp-chip" href="https://${UI.domain}/robots/${r.s}/" target="_blank" rel="noopener">${esc(UI.btn_detail)}</a></div>`],
+    [UI.lbl_price, r => esc(r.p || '—')],
+    [UI.lbl_height, r => esc(r.h || '—')],
+    [UI.lbl_weight, r => esc(r.w || '—')],
+    [UI.lbl_dof, r => esc(r.d || '—')],
+    [UI.lbl_payload, r => esc(r.pl || '—')],
+    [UI.lbl_country, r => esc(r.c || '—')],
+    [UI.lbl_app, r => esc(r.ap || '—')],
+    [UI.lbl_configs, r => esc((r.cn || []).join(' / ') || '—')],
+  ];
+  box.innerHTML = `<div class="cmp-table-wrap"><table class="cmp">${
+    rows.map(([lbl, fn]) => `<tr><th>${esc(lbl)}</th>${items.map(r => `<td>${fn(r)}</td>`).join('')}</tr>`).join('')
+  }</table></div>`;
+}
+
+function renderCompanies() {
+  const q = SEARCH_Q.trim().toLowerCase();
+  const grid = document.getElementById('company-grid');
+  grid.innerHTML = DATA.countries.map(c => {
+    const comps = q ? c.companies.filter(co => (co.n + ' ' + c.name).toLowerCase().includes(q)) : c.companies;
+    if (!comps.length) return '';
+    return `<div class="country-card">
+      <div class="country-head"><span>${esc(c.flag)} ${esc(c.name)}</span><span class="tag">${comps.length}</span></div>
+      <div class="country-list">${
+        comps.map(co => `<a class="comp-chip" href="https://${UI.domain}/companies/${co.s}/" target="_blank" rel="noopener">${esc(co.n)}</a>`).join('')
+      }</div>
+    </div>`;
+  }).join('');
+}
+
+function openModal(slug) {
+  const r = DATA.robots.find(x => x.s === slug);
+  if (!r) return;
+  const src = imgUrl(r.im);
+  document.getElementById('modal-content').innerHTML = `
+    <div class="modal-hero">
+      <div class="modal-img">${src ? `<img src="${src}" alt="${esc(r.t)}">` : `<div class="no-img">${esc(r.t)}</div>`}</div>
+      <div>
+        <div style="font-size:12px;color:var(--slate-500)">${esc(r.b)} · ${esc(r.c)}</div>
+        <h2 style="margin:4px 0 8px;font-size:20px">${esc(r.b)} ${esc(r.t)}</h2>
+        <div class="spec-grid">
+          <div class="spec-item"><span>${esc(UI.lbl_price)}</span><strong>${esc(r.p || '—')}</strong></div>
+          <div class="spec-item"><span>${esc(UI.lbl_height)}</span><strong>${esc(r.h || '—')}</strong></div>
+          <div class="spec-item"><span>${esc(UI.lbl_weight)}</span><strong>${esc(r.w || '—')}</strong></div>
+          <div class="spec-item"><span>${esc(UI.lbl_dof)}</span><strong>${esc(r.d || '—')}</strong></div>
+          <div class="spec-item"><span>${esc(UI.lbl_payload)}</span><strong>${esc(r.pl || '—')}</strong></div>
+          <div class="spec-item"><span>${esc(UI.lbl_app)}</span><strong>${esc(r.ap || '—')}</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+          <a class="btn-primary" style="display:inline-block;padding:8px 16px;font-size:13px" href="https://${UI.domain}/robots/${r.s}/" target="_blank" rel="noopener">${esc(UI.btn_detail)}</a>
+          <button class="btn-sm" style="flex:0 0 auto;padding:8px 14px" onclick="toggleCompare('${r.s}');closeModal()">${COMPARE.includes(r.s) ? UI.btn_compared : UI.btn_compare}</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modal-bg').classList.add('open');
+}
+function closeModal() { document.getElementById('modal-bg').classList.remove('open'); }
+
+document.querySelectorAll('#region-pills .pill').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#region-pills .pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    FILTER_REGION = btn.dataset.region;
+    VISIBLE = 36;
+    renderRobots();
+  });
+});
+document.getElementById('search').addEventListener('input', e => {
+  SEARCH_Q = e.target.value;
+  VISIBLE = 36;
+  renderRobots();
+  if (document.getElementById('panel-companies').classList.contains('active')) renderCompanies();
+});
+document.getElementById('load-more-btn').addEventListener('click', () => {
+  VISIBLE += 48;
+  renderRobots();
+});
+
+fetch('./data.json').then(r => r.json()).then(d => {
+  DATA = d;
+  COMPARE = COMPARE.filter(s => DATA.robots.some(r => r.s === s));
+  renderRobots();
+});
+</script>
+</body>
+</html>
